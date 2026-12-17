@@ -44,5 +44,8 @@
     "supertest": "^7.1.4",
     "tsx": "^4.21.0",
     "typescript": "~6.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
