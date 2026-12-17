@@ -160,7 +160,7 @@ export function IoTDashboard() {
           )}
 
           {/* Partial error (data partly loaded) */}
-          {error && connState !== 'error' && (
+          {error && (
             <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 text-sm text-amber-300">
               <AlertCircle className="mr-2 inline-block" size={14} />
               Partial data: {error}

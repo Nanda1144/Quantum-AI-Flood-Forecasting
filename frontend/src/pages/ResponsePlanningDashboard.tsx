@@ -86,8 +86,11 @@ function ConnectionBanner({ state, error }: { state: ConnState; error?: string |
   )
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const s = status.toUpperCase()
+function StatusBadge({ status }: { status?: string | null }) {
+  const label = typeof status === 'string' && status.trim()
+    ? status.trim()
+    : 'UNKNOWN'
+  const s = label.toUpperCase()
   const colour =
     s === 'ACTIVE'
       ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
@@ -98,7 +101,7 @@ function StatusBadge({ status }: { status: string }) {
           : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
   return (
     <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${colour}`}>
-      {status}
+      {label}
     </span>
   )
 }

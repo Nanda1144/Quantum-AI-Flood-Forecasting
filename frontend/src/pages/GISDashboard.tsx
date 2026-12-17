@@ -16,7 +16,7 @@
  */
 
 import { useEffect, useState } from 'react'
-import { Activity, AlertTriangle, CheckCircle, Database, Droplets, Globe, MapPin, ServerCrash, Waves, XCircle } from 'lucide-react'
+import { Activity, AlertTriangle, CheckCircle, Database, Droplets, Globe, MapPin, ServerCrash, Waves } from 'lucide-react'
 import { authHeaders } from '../services/authService'
 
 /** Use Vite dev-server proxy (/api → localhost:3000). Empty = same origin. */

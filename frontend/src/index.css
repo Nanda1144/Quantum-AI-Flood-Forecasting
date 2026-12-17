@@ -64,7 +64,7 @@ body {
   margin: 0;
   background-color: var(--color-forest-950);
   background-image:
-    radial-gradient(1200px 600px at 85% -10%, rgba(30, 64, 175, 0.05), transparent 60%),
+    radial-gradient(1200px 600px at 85% -10%, rgba(32, 69, 189, 0.05), transparent 60%),
     radial-gradient(900px 480px at -10% 15%, rgba(13, 148, 136, 0.04), transparent 60%),
     linear-gradient(180deg, #FBFBF9 0%, var(--color-forest-950) 40%, #EFECE1 100%);
   background-attachment: fixed;

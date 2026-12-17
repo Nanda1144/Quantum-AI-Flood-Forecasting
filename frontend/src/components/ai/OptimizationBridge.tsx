@@ -17,7 +17,12 @@ interface OptimizationBridgeProps {
 
 export function OptimizationBridge({ readiness, riskLevel }: OptimizationBridgeProps) {
   const navigate = useNavigate()
-  const risk = riskStyle(riskLevel)
+  const validRiskLevels: readonly string[] = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
+  const hasValidRiskLevel =
+    typeof riskLevel === 'string' && validRiskLevels.includes(riskLevel)
+  const safeRiskLevel: RiskLevel = hasValidRiskLevel ? riskLevel : 'MEDIUM'
+  const riskLabel = hasValidRiskLevel ? safeRiskLevel : 'UNKNOWN'
+  const risk = riskStyle(safeRiskLevel)
 
   const handleUseForecast = () => {
     navigate('/quantum-optimization', {
@@ -70,7 +75,7 @@ export function OptimizationBridge({ readiness, riskLevel }: OptimizationBridgeP
                 {Math.round(readiness.riskScore * 100)}%
                 <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium">
                   <span className={`size-1.5 rounded-full ${risk.dot}`} aria-hidden="true" />
-                  <span className={risk.text}>{riskLevel.toUpperCase()}</span>
+                  <span className={risk.text}>{riskLabel}</span>
                 </span>
               </p>
             </div>
